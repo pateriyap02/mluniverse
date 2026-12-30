@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:">
+<title>Machine Learning Universe</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="orb"></span><div><h1>Machine Learning Universe</h1><p>145 algorithms · 10 planets · learn by experimenting</p></div></div>
+  <div class="head-actions">
+    <input id="globalSearch" type="search" placeholder="Search algorithms…" aria-label="Search algorithms">
+    <button id="themeBtn" aria-label="Toggle light/dark mode">☀️</button>
+  </div>
+</header>
+<nav id="tabs" role="tablist">
+  <button data-view="universe" class="active">🌌 Universe</button>
+  <button data-view="labs">🧪 Labs</button>
+  <button data-view="compare">⚖️ Compare</button>
+  <button data-view="dataset">🗂 Dataset</button>
+  <button data-view="finance">📈 Finance Lab</button>
+  <button data-view="progress">🎯 Progress</button>
+</nav>
+<main>
+  <section id="view-universe" class="view active">
+    <div class="card universe-card">
+      <canvas id="universeCanvas" width="1100" height="520" aria-label="3D universe of machine learning categories"></canvas>
+      <div class="universe-tools">
+        <button id="uniPause">Pause</button><button id="uniZoomIn">+ Zoom</button><button id="uniZoomOut">− Zoom</button>
+        <span class="hint">Drag to orbit · scroll to zoom · click a planet to explore it</span>
+      </div>
+      <div id="planetInfo" class="planet-info">Click a planet — or use the cards below (full 2D navigation).</div>
+    </div>
+    <div id="categoryCards" class="grid"></div>
+    <div class="card">
+      <h2>Start here: the self-learning loop</h2>
+      <p><strong>Predict → compare with actual → adjust weights → repeat.</strong> Features are inputs (e.g. India VIX, ATR), the label is what actually happened, weights say how much each feature matters, and training nudges weights to shrink error. Always test on unseen future data — memorising the past is overfitting.</p>
+      <button class="primary" data-open-lab="Linear Regression">Open your first lab: Linear Regression →</button>
+    </div>
+  </section>
+
+  <section id="view-labs" class="view">
+    <div class="toolbar">
+      <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option></select>
+      <span id="labCount"></span>
+    </div>
+    <div id="labGrid" class="grid"></div>
+    <article id="labDetail" class="card hidden"></article>
+  </section>
+
+  <section id="view-compare" class="view">
+    <div class="card">
+      <h2>Model Comparison Lab</h2>
+      <p>Same synthetic dataset, same train/test split, several real models trained in your browser. Metrics: MAE/RMSE = average error size (lower better), R² = variance explained (1 is perfect), accuracy = fraction correct.</p>
+      <div class="toolbar"><label>Task <select id="cmpTask"><option value="regression">Regression</option><option value="classification">Classification</option></select></label>
+      <label>Noise <input id="cmpNoise" type="range" min="0" max="100" value="30"></label>
+      <button id="cmpRun" class="primary">Train &amp; compare</button></div>
+      <canvas id="cmpCanvas" width="1000" height="360"></canvas>
+      <div id="cmpResults"></div>
+    </div>
+  </section>
+
+  <section id="view-dataset" class="view">
+    <div class="card">
+      <h2>Dataset Playground</h2>
+      <p>Built-in sets are <strong>synthetic</strong> (labelled as such). Or upload your own CSV — it never leaves this device.</p>
+      <div class="toolbar">
+        <select id="dsSelect">
+          <option value="house">House prices (synthetic)</option>
+          <option value="iris">Iris-like flowers (synthetic)</option>
+          <option value="customers">Customer segmentation (synthetic)</option>
+          <option value="fraud">Fraud simulation (synthetic)</option>
+          <option value="weather">Weather (synthetic)</option>
+        </select>
+        <label class="file-btn">Upload CSV <input id="dsUpload" type="file" accept=".csv" hidden></label>
+        <button id="dsTrain" class="primary">Split 80/20 &amp; train</button>
+      </div>
+      <div id="dsStats"></div>
+      <canvas id="dsCanvas" width="1000" height="340"></canvas>
+      <div id="dsTable" class="table-wrap"></div>
+      <div id="dsResult"></div>
+    </div>
+  </section>
+
+  <section id="view-finance" class="view">
+    <div class="card">
+      <h2>Financial ML Lab</h2>
+      <p class="warn">Simulation on <strong>synthetic</strong> market data. Walk-forward evaluation, transaction costs + slippage included. Simulated results are <strong>not</strong> guaranteed real-world performance — this is education, not financial advice.</p>
+      <div class="toolbar">
+        <label>Indicator <select id="finInd"><option value="sma">SMA crossover</option><option value="ema">EMA crossover</option><option value="rsi">RSI mean-reversion</option><option value="macd">MACD</option><option value="atr">ATR breakout</option></select></label>
+        <label>Cost (bps) <input id="finCost" type="number" value="10" min="0" max="200"></label>
+        <button id="finRun" class="primary">Run walk-forward backtest</button>
+      </div>
+      <canvas id="finCanvas" width="1000" height="380"></canvas>
+      <div id="finResults"></div>
+    </div>
+  </section>
+
+  <section id="view-progress" class="view">
+    <div class="card"><h2>Your progress</h2><div id="progressStats"></div>
+      <h3>Flashcard</h3><div id="flashcard" class="flash"></div>
+      <button id="flashNext">Next flashcard</button>
+      <h3>Bookmarks</h3><div id="bookmarkList"></div>
+    </div>
+  </section>
+</main>
+<footer>Machine Learning Universe · MIT licensed · Simulations run locally in your browser · Python snippets are copy-paste for your own machine</footer>
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
