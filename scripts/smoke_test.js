@@ -7,6 +7,7 @@ const check = (name, ok, extra = "") => {
 };
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "src/data.js"), "utf8"), sandbox);
+vm.runInNewContext(fs.readFileSync(path.join(root, "src/data2.js"), "utf8"), sandbox);
 const algos = sandbox.window.MLU_ALGORITHMS, cats = sandbox.window.MLU_CATEGORIES;
 
 check("145 algorithms", algos.length === 145, String(algos.length));
