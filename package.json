@@ -6,7 +6,7 @@
       "output": "dist"
     },
     "dmg": {
-      "title": "Machine Learning Universe ${version}"
+      "title": "Machine Learning Universe ${version} ${arch}"
     },
     "files": [
       "main.js",
@@ -62,7 +62,7 @@
   "scripts": {
     "dist": "electron-builder --publish never",
     "dist:linux": "electron-builder --linux AppImage --x64 --publish never",
-    "dist:mac": "electron-builder --mac dmg --arm64 --x64 --publish never",
+    "dist:mac": "electron-builder --mac dmg --arm64 --publish never && electron-builder --mac dmg --x64 --publish never",
     "dist:win": "electron-builder --win nsis --x64 --publish never",
     "generate-data": "python3 scripts/generate_data.py",
     "start": "electron .",
