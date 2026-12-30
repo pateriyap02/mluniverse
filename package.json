@@ -1,0 +1,73 @@
+{
+  "author": "Machine Learning Universe contributors",
+  "build": {
+    "appId": "org.machinelearninguniverse.app",
+    "directories": {
+      "output": "dist"
+    },
+    "dmg": {
+      "title": "Machine Learning Universe ${version}"
+    },
+    "files": [
+      "main.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "linux": {
+      "category": "Education",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "mac": {
+      "artifactName": "Machine-Learning-Universe-${version}-${arch}.${ext}",
+      "category": "public.app-category.education",
+      "target": [
+        {
+          "arch": [
+            "arm64",
+            "x64"
+          ],
+          "target": "dmg"
+        }
+      ]
+    },
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Machine-Learning-Universe-Setup-${version}.${ext}",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "oneClick": false
+    },
+    "productName": "Machine Learning Universe",
+    "win": {
+      "target": [
+        {
+          "arch": [
+            "x64"
+          ],
+          "target": "nsis"
+        }
+      ]
+    }
+  },
+  "description": "Interactive 3D visual learning platform for machine learning: 145 algorithms, 10 category planets, hands-on labs, comparison, dataset and finance labs.",
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "license": "MIT",
+  "main": "main.js",
+  "name": "machine-learning-universe",
+  "scripts": {
+    "dist": "electron-builder",
+    "dist:linux": "electron-builder --linux AppImage --x64",
+    "dist:mac": "electron-builder --mac dmg --arm64 --x64",
+    "dist:win": "electron-builder --win nsis --x64",
+    "generate-data": "python3 scripts/generate_data.py",
+    "start": "electron .",
+    "test": "node scripts/smoke_test.js",
+    "test:headless": "electron --no-sandbox scripts/headless_test.js"
+  },
+  "version": "1.0.0"
+}
