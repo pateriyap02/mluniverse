@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 const zlib = require("zlib");
 
-const S = 512;
+const S = 1024;
 const rgba = Buffer.alloc(S * S * 4);
 for (let y = 0; y < S; y++) {
   for (let x = 0; x < S; x++) {
