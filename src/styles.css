@@ -1,0 +1,28 @@
+:root{--bg:#070b1a;--card:rgba(255,255,255,.06);--text:#eef2ff;--muted:#9aa7c7;--accent:#38bdf8;--border:rgba(255,255,255,.14)}
+html[data-theme=light]{--bg:#eef2ff;--card:rgba(255,255,255,.75);--text:#101828;--muted:#52607d;--border:rgba(16,24,40,.14)}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 600px at 20% -10%,#312e81 0,transparent 60%),radial-gradient(900px 500px at 90% 0,#0e7490 0,transparent 55%),var(--bg);color:var(--text)}
+html[data-theme=light] body{background:linear-gradient(160deg,#dbeafe,#fae8ff 55%,#fef3c7)}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center}.orb{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#bae6fd,#6366f1 55%,#1e1b4b);box-shadow:0 0 28px #6366f1}
+h1{margin:0;font-size:22px}header p{margin:2px 0 0;color:var(--muted);font-size:13px}
+.head-actions{display:flex;gap:8px}input,select,button,textarea{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:999px;padding:9px 14px}
+button{cursor:pointer}button:hover{border-color:var(--accent)}button.primary{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border:none;font-weight:600}
+nav{display:flex;gap:8px;padding:0 22px;flex-wrap:wrap}nav button.active{background:linear-gradient(90deg,#2563eb,#7c3aed);color:#fff;border:none}
+main{padding:18px 22px;max-width:1240px;margin:auto}.view{display:none}.view.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:20px;margin:14px 0;backdrop-filter:blur(10px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin:14px 0}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;cursor:pointer;text-align:left;width:100%}
+.tile:hover{transform:translateY(-2px)} .tile h3{margin:6px 0}.tile p{color:var(--muted);font-size:13px;margin:0}
+.dot{width:18px;height:18px;border-radius:50%;display:inline-block;box-shadow:0 0 14px currentColor}
+canvas{width:100%;height:auto;border-radius:16px;background:rgba(2,6,23,.55)}html[data-theme=light] canvas{background:rgba(255,255,255,.6)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.hint{color:var(--muted);font-size:13px}
+.universe-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}.planet-info{margin-top:10px;color:var(--muted)}
+.hidden{display:none}.warn{border-left:4px solid #f59e0b;padding-left:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid var(--border);padding:8px;text-align:left}
+.table-wrap{overflow:auto;max-height:300px}pre{background:rgba(2,6,23,.7);color:#dbeafe;padding:14px;border-radius:14px;overflow:auto;font-size:13px}
+.chip{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid var(--border);font-size:12px;margin-right:6px}
+.flash{border:1px dashed var(--accent);border-radius:16px;padding:18px;margin:10px 0;min-height:70px}
+footer{padding:18px 22px;color:var(--muted);font-size:13px;text-align:center}
+.sim-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+textarea{width:100%;border-radius:14px;min-height:70px}
+@media(max-width:640px){h1{font-size:18px}main{padding:12px}header,nav{padding-left:12px;padding-right:12px}}
