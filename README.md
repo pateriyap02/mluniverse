@@ -1,5 +1,7 @@
 # Machine Learning Universe 🌌
 
+<p align="center"><img src="logo.svg" width="160" alt="Machine Learning Universe logo"></p>
+
 An interactive visual learning platform that teaches machine learning from
 absolute beginner to advanced — explore a 3D universe of **10 category
 planets** and **145 algorithms**, each with a hands-on laboratory.
