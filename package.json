@@ -69,5 +69,5 @@
     "test": "node scripts/smoke_test.js",
     "test:headless": "electron --no-sandbox scripts/headless_test.js"
   },
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
